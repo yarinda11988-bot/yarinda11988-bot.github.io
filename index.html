@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noun Rescue: 3D Countable & Uncountable PBL Portal</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka for round cartoonish English & Prompt for neat Thai typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Prompt:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom 3D Cartoon Claymorphism CSS -->
+    <style>
+        body {
+            font-family: 'Fredoka', 'Prompt', sans-serif;
+            background-color: #f0f7ff;
+            background-image: radial-gradient(#e0f0ff 2px, transparent 2px), radial-gradient(#e0f0ff 2px, #f0f7ff 2px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Claymorphism 3D Card Style */
+        .clay-card {
+            background: #ffffff;
+            border: 4px solid #2d3748;
+            box-shadow: 0 12px 0 0 #2d3748;
+            border-radius: 28px;
+            transition: all 0.2s ease;
+        }
+
+        /* Interactive 3D Button Style */
+        .clay-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #2d3748;
+            border-radius: 20px;
+            font-weight: 800;
+            transition: all 0.1s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .clay-btn-indigo {
+            background-color: #6366f1;
+            color: white;
+            box-shadow: 0 8px 0 0 #312e81, 0 12px 20px rgba(99, 102, 241, 0.3);
+        }
+        .clay-btn-indigo:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 0 #312e81, 0 4px 10px rgba(99, 102, 241, 0.3);
+        }
+
+        .clay-btn-yellow {
+            background-color: #fbbf24;
+            color: #2d3748;
+            box-shadow: 0 8px 0 0 #b45309;
+        }
+        .clay-btn-yellow:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 0 #b45309;
+        }
+
+        .clay-btn-emerald {
+            background-color: #10b981;
+            color: white;
+            box-shadow: 0 8px 0 0 #064e3b, 0 12px 20px rgba(16, 185, 129, 0.3);
+        }
+        .clay-btn-emerald:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 0 #064e3b, 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .clay-btn-rose {
+            background-color: #f43f5e;
+            color: white;
+            box-shadow: 0 8px 0 0 #881337;
+        }
+        .clay-btn-rose:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 0 #881337;
+        }
+
+        .clay-btn-light {
+            background-color: #ffffff;
+            color: #2d3748;
+            box-shadow: 0 8px 0 0 #cbd5e1;
+        }
+        .clay-btn-light:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 0 #cbd5e1;
+        }
+
+        /* Active Navigation Tab Styling */
+        .tab-active {
+            background-color: #fbbf24 !important;
+            color: #2d3748 !important;
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 0 #b45309 !important;
+        }
+
+        /* Cartoonish progress path indicator */
+        .step-circle {
+            border: 4px solid #2d3748;
+            box-shadow: 0 6px 0 0 #2d3748;
+        }
+
+        /* 3D Form Input fields */
+        .clay-input {
+            border: 3px solid #2d3748;
+            border-radius: 16px;
+            background-color: #f8fafc;
+            box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+        .clay-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            background-color: #ffffff;
+        }
+
+        /* Keyframes for cartoon bounce effect */
+        @keyframes float-animation {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float-animation 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- STEAMING_CHUNK: Structuring Navigation Header... -->
+    <!-- Navigation Header -->
+    <header class="bg-white border-b-8 border-slate-800 sticky top-0 z-50 py-3 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Website Logo & Title -->
+            <div class="flex items-center space-x-3">
+                <div class="bg-yellow-400 text-slate-800 p-3 rounded-2xl border-4 border-slate-800 shadow-[0_6px_0_0_#2d3748] animate-float">
+                    <i class="fas fa-cookie-bite text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black text-slate-800 leading-none">NOUN RESCUE!</h1>
+                    <span class="text-xs font-bold text-indigo-600 tracking-wider">PBL English Camp Portal (ป.6)</span>
+                </div>
+            </div>
+
+            <!-- Desktop Tab Menu (Cartoon 3D Buttons) -->
+            <nav class="hidden lg:flex flex-wrap gap-2.5">
+                <button onclick="switchTab('home')" id="tab-home" class="tab-btn clay-btn clay-btn-light px-3.5 py-2 text-xs font-black">
+                    <i class="fas fa-bullhorn mr-1.5"></i> 1. แนะนำภารกิจ
+                </button>
+                <button onclick="switchTab('resources')" id="tab-resources" class="tab-btn clay-btn clay-btn-light px-3.5 py-2 text-xs font-black">
+                    <i class="fas fa-video mr-1.5"></i> 2. แหล่งข้อมูล
+                </button>
+                <button onclick="switchTab('discussion')" id="tab-discussion" class="tab-btn clay-btn clay-btn-light px-3.5 py-2 text-xs font-black">
+                    <i class="fas fa-comments mr-1.5"></i> 3. แลกเปลี่ยนคิด
+                </button>
+                <button onclick="switchTab('submit')" id="tab-submit" class="tab-btn clay-btn clay-btn-light px-3.5 py-2 text-xs font-black">
+                    <i class="fas fa-file-signature mr-1.5"></i> 4. เสนอทางแก้
+                </button>
+                <button onclick="switchTab('evaluation')" id="tab-evaluation" class="tab-btn clay-btn clay-btn-light px-3.5 py-2 text-xs font-black">
+                    <i class="fas fa-star mr-1.5"></i> 5. ประเมินตนเอง
+                </button>
+                <button onclick="switchTab('game')" id="tab-game" class="tab-btn clay-btn clay-btn-light px-3.5 py-2 text-xs font-black">
+                    <i class="fas fa-gamepad mr-1.5"></i> 6. เกมล่าคะแนน
+                </button>
+            </nav>
+
+            <!-- Mobile Menu Dropdown Toggle -->
+            <div class="lg:hidden">
+                <button id="mobile-toggle-btn" onclick="toggleMobileMenu()" class="clay-btn clay-btn-yellow p-2.5">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu Panel -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-3 bg-indigo-50 border-4 border-slate-800 rounded-2xl p-3 flex flex-col gap-2">
+            <button onclick="switchTab('home')" class="mobile-tab-btn clay-btn clay-btn-light justify-start p-3 w-full text-sm font-black"><i class="fas fa-bullhorn mr-2"></i> 1. แนะนำภารกิจ</button>
+            <button onclick="switchTab('resources')" class="mobile-tab-btn clay-btn clay-btn-light justify-start p-3 w-full text-sm font-black"><i class="fas fa-video mr-2"></i> 2. แหล่งข้อมูล</button>
+            <button onclick="switchTab('discussion')" class="mobile-tab-btn clay-btn clay-btn-light justify-start p-3 w-full text-sm font-black"><i class="fas fa-comments mr-2"></i> 3. แลกเปลี่ยนคิด</button>
+            <button onclick="switchTab('submit')" class="mobile-tab-btn clay-btn clay-btn-light justify-start p-3 w-full text-sm font-black"><i class="fas fa-file-signature mr-2"></i> 4. เสนอทางแก้</button>
+            <button onclick="switchTab('evaluation')" class="mobile-tab-btn clay-btn clay-btn-light justify-start p-3 w-full text-sm font-black"><i class="fas fa-star mr-2"></i> 5. ประเมินตนเอง</button>
+            <button onclick="switchTab('game')" class="mobile-tab-btn clay-btn clay-btn-light justify-start p-3 w-full text-sm font-black"><i class="fas fa-gamepad mr-2"></i> 6. เกมล่าคะแนน</button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- STEAMING_CHUNK: Page 1 - PBL Problem Introduction... -->
+        <!-- PAGE 1: HOME (Introduction, Trigger Event, Mission, PBL Steps) -->
+        <section id="content-home" class="tab-content block space-y-8">
+            <!-- 3D Announcement Banner -->
+            <div class="clay-card bg-rose-100 p-6 flex flex-col md:flex-row items-center gap-6 border-rose-500">
+                <div class="bg-rose-500 text-white p-5 rounded-3xl border-4 border-slate-800 shadow-[0_6px_0_0_#2d3748] animate-bounce shrink-0">
+                    <i class="fas fa-cookie-bite text-4xl"></i>
+                </div>
+                <div>
+                    <span class="bg-rose-500 text-white font-extrabold px-3 py-1 rounded-full text-xs uppercase border-2 border-slate-800">วิกฤตการณ์ด่วนที่สุด!</span>
+                    <h2 class="text-2xl font-black text-slate-800 mt-2">ข่าวด่วนสายฟ้าแลบ: โรงครัววุ่นวาย ไวยากรณ์ทำพิษ!</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+                        อีกเพียง 24 ชั่วโมง ค่ายฤดูร้อนภาษาอังกฤษของโรงเรียนกำลังจะเริ่มขึ้น แต่นักเรียนกว่า 120 ชีวิตอาจต้องพบกับความหิวโซ! เพราะ <strong>"เชฟสมรักษ์"</strong> สั่งวัตถุดิบและอุปกรณ์ทำอาหารผิดพลาดอย่างรุนแรงเนื่องจากแยกคำนามนับได้และนับไม่ได้ไม่ออก!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Story Box detailing the Trigger Event -->
+            <div class="clay-card p-6 sm:p-8 space-y-6">
+                <div class="border-b-4 border-slate-800 pb-4">
+                    <span class="bg-indigo-100 text-indigo-700 font-extrabold px-3.5 py-1.5 rounded-full text-xs uppercase border-2 border-slate-800"><i class="fas fa-fire mr-1.5"></i> ปัญหาจุดประกาย (Trigger Event)</span>
+                    <h3 class="text-3xl font-black text-slate-800 mt-3">กระดาษจดออเดอร์พาพังพินาศ!</h3>
+                </div>
+                
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    เชฟสมรักษ์ พ่อครัวมือหนึ่งของโรงเรียน ได้เขียนใบสั่งพัสดุวัตถุดิบส่งตรงไปยังบริษัทค้าส่งเพื่อเตรียมปาร์ตี้มื้อค่ำวันเปิดแคมป์ แต่ความสับสนในเรื่องของ <strong>Countable (นามนับได้)</strong> และ <strong>Uncountable Nouns (นามนับไม่ได้)</strong> ทำให้เขาระบุใบออเดอร์ในรูปแบบไวยากรณ์ที่ไม่มีลักษณนามกำกับ เช่น:
+                </p>
+
+                <!-- Grid showing wrong ordering vs bad delivery -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+                    <div class="bg-rose-50 p-5 rounded-2xl border-4 border-rose-300">
+                        <span class="font-extrabold text-rose-700 block text-lg mb-2"><i class="fas fa-file-excel mr-2"></i> ออเดอร์ที่เชฟสมรักษ์ส่งไป:</span>
+                        <ul class="list-disc list-inside text-sm text-slate-700 space-y-2 font-semibold">
+                            <li><strong class="text-rose-600">"120 milks"</strong> (สั่งนม 120 นม)</li>
+                            <li><strong class="text-rose-600">"60 breads"</strong> (สั่งขนมปัง 60 ขนมปัง)</li>
+                            <li><strong class="text-rose-600">"12 rices"</strong> (สั่งข้าวสาร 12 ข้าวสาร)</li>
+                            <li><strong class="text-rose-600">"120 waters"</strong> (สั่งน้ำเปล่า 120 น้ำเปล่า)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-amber-50 p-5 rounded-2xl border-4 border-amber-300">
+                        <span class="font-extrabold text-amber-700 block text-lg mb-2"><i class="fas fa-truck-loading mr-2"></i> สิ่งที่ห้างขายส่งจัดส่งมา:</span>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            พนักงานขับรถพัสดุขน <strong>"นมสดถุงยักษ์แบบอุตสาหกรรมขนาด 120 ลิตร"</strong> (หกเลอะเทะล้นตู้เย็น), <strong>"ขนมปังแครกเกอร์เศษแข็งๆ เพียง 60 แผ่น"</strong>, <strong>"ข้าวสารกระสอบยักษ์หนัก 12 ตัน"</strong> (งบหมดแถมกินไม่ทัน!), และ <strong>"น้ำดิบสูบจากคลอง 120 แกลลอน"</strong> ซึ่งใช้ดื่มไม่ได้เลย!
+                        </p>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    ปาร์ตี้รอบกองไฟของโรงเรียนต้องเป็นอัมพาตเพราะไม่มีน้ำเปล่าบรรจุขวดพกพา ไม่มีนมกล่อง และไม่มีขนมปังปิ้งเพียงพอ งบประมาณค่ายพักแรมถูกเบิกจ่ายไปจนเกือบหมดเปล่าประโยชน์เพราะการสั่งวัตถุดิบและอุปกรณ์ผิดพลาด!
+                </p>
+            </div>
+
+            <!-- Student Mission Widget with 3D feel -->
+            <div class="clay-card bg-gradient-to-r from-indigo-500 to-purple-600 p-6 sm:p-8 text-white border-slate-800 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-[0_12px_0_0_#1e1b4b]">
+                <div class="space-y-3 max-w-2xl">
+                    <span class="bg-yellow-400 text-slate-800 font-extrabold px-3 py-1 rounded-full text-xs border-2 border-slate-800"><i class="fas fa-shield-cat mr-1.5"></i> ภารกิจสูงสุด (Student's Mission)</span>
+                    <h3 class="text-3xl font-black">ผู้จัดทีมคลังอัจฉริยะกู้วิกฤตค่าย!</h3>
+                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                        พวกเราในฐานะ <strong>"ทีมที่ปรึกษาด้านโลจิสติกส์รุ่นจิ๋ว" (Junior Logistics Consultant)</strong> ต้องเข้าแก้ไขปัญหา จัดแบ่งประเภทคำนาม คัดแยกหน่วยลักษณนามให้สมบูรณ์ และเขียนแผนจัดซื้อที่ถูกต้องภายในวงเงินงบประมาณกู้ชีพ <strong class="text-yellow-300">15,000 บาท</strong> เพื่อยื่นเสนอแนวทางกู้วิกฤตแก่ผู้อำนวยการแคมป์!
+                    </p>
+                </div>
+                <div class="bg-white text-slate-800 p-5 rounded-3xl border-4 border-slate-800 text-center w-full lg:w-64 shrink-0 shadow-[0_6px_0_0_#2d3748]">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">งบประมาณการจัดซื้อกู้ชีพ</span>
+                    <span class="text-3xl font-black text-indigo-600 block mt-1">15,000 บาท</span>
+                    <span class="text-[11px] text-emerald-600 font-semibold block mt-1"><i class="fas fa-piggy-bank mr-1"></i> ต้องใช้อย่างแม่นยำที่สุด</span>
+                </div>
+            </div>
+
+            <!-- 5 PBL Problem-Solving Process steps -->
+            <div class="space-y-4">
+                <h3 class="text-xl font-black text-slate-800 flex items-center gap-2"><i class="fas fa-shoe-prints text-indigo-500"></i> 5 ขั้นตอนสู่การกู้ชีพค่ายพักแรมด้วยโมเดล PBL</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border-4 border-slate-800 shadow-[0_6px_0_0_#2d3748] flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-rose-500 text-white rounded-full flex items-center justify-center font-black border-2 border-slate-800 shadow-[0_3px_0_0_#2d3748] mb-3">1</div>
+                        <h4 class="font-black text-slate-800 text-xs sm:text-sm">ระบุข้อผิดพลาด</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">สำรวจข้อผิดพลาดทางภาษาและไวยากรณ์ของใบออเดอร์เก่า</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border-4 border-slate-800 shadow-[0_6px_0_0_#2d3748] flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-indigo-500 text-white rounded-full flex items-center justify-center font-black border-2 border-slate-800 shadow-[0_3px_0_0_#2d3748] mb-3">2</div>
+                        <h4 class="font-black text-slate-800 text-xs sm:text-sm">ศึกษาเรียนรู้</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">รับชมสื่อการสอน เข้าใจเรื่องหน่วยนับคำนามชนิดต่างๆ</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border-4 border-slate-800 shadow-[0_6px_0_0_#2d3748] flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-amber-500 text-white rounded-full flex items-center justify-center font-black border-2 border-slate-800 shadow-[0_3px_0_0_#2d3748] mb-3">3</div>
+                        <h4 class="font-black text-slate-800 text-xs sm:text-sm">ร่วมระดมสมอง</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">แลกเปลี่ยนความคิดเห็นบนบอร์ดสื่อสารเพื่อถอดคำเรียนรู้</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border-4 border-slate-800 shadow-[0_6px_0_0_#2d3748] flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-emerald-500 text-white rounded-full flex items-center justify-center font-black border-2 border-slate-800 shadow-[0_3px_0_0_#2d3748] mb-3">4</div>
+                        <h4 class="font-black text-slate-800 text-xs sm:text-sm">เสนอแผนจัดหา</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">คำนวณและปรับโครงสร้างใบสั่งออเดอร์ใหม่ให้อยู่ในงบ</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border-4 border-slate-800 shadow-[0_6px_0_0_#2d3748] flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-purple-500 text-white rounded-full flex items-center justify-center font-black border-2 border-slate-800 shadow-[0_3px_0_0_#2d3748] mb-3">5</div>
+                        <h4 class="font-black text-slate-800 text-xs sm:text-sm">ประเมินผลสัมฤทธิ์</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">วัดผลความก้าวหน้าตนเองและทดสอบทักษะผ่านเกมอาร์เคด</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEAMING_CHUNK: Page 2 - Resources and Video Link Integration... -->
+        <!-- PAGE 2: RESOURCES (Interactive Study Center & YouTube Embed) -->
+        <section id="content-resources" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-xl mx-auto space-y-3">
+                <span class="bg-yellow-100 text-yellow-800 border-2 border-slate-800 font-extrabold px-3.5 py-1 rounded-full text-xs uppercase">คลังข้อมูลความรู้กู้ภัย</span>
+                <h3 class="text-3xl font-black text-slate-800">ศูนย์เรียนรู้นามพิทักษ์ไวยากรณ์</h3>
+                <p class="text-sm text-slate-500">โปรดศึกษาเนื้อหาจากสื่อวิดีโอ YouTube และสรุปชีทกฎไวยากรณ์ดั้งเดิมด้านล่างเพื่อสะสมข้อมูลไปทำแผนกู้ชีพ</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Video Integration IFrame Panel -->
+                <div class="lg:col-span-7 clay-card p-4 sm:p-6 space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-2 text-rose-500 font-extrabold text-sm mb-3">
+                            <i class="fab fa-youtube text-xl"></i>
+                            <span>วิดีโอกลยุทธ์: Countable & Uncountable Nouns</span>
+                        </div>
+                        <h4 class="text-xl font-black text-slate-800 leading-tight">เรียนรู้โครงสร้างนามนับได้และนับไม่ได้ เข้าใจง่ายใน 15 นาที!</h4>
+                    </div>
+                    <!-- Embed YouTube Video directly with dynamic iframe -->
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden border-4 border-slate-800 shadow-[0_6px_0_0_#2d3748] bg-black">
+                        <iframe 
+                            className="absolute top-0 left-0 w-full h-full"
+                            style="width: 100%; height: 100%; border:0;"
+                            src="https://www.youtube.com/embed/aGmtH2NDoBs" 
+                            title="YouTube video player" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-xs text-slate-500 italic mt-2"><i class="fas fa-info-circle"></i> แนะนำให้นักเรียนสังเกตการใส่หน่วยภาชนะเพื่อแปลงนามนับไม่ได้ให้เป็นพหูพจน์</p>
+                </div>
+
+                <!-- 3D Style Fast Grammar Reference Box -->
+                <div class="lg:col-span-5 clay-card bg-amber-50 p-6 border-amber-300 space-y-5">
+                    <span class="bg-amber-400 text-slate-800 font-extrabold px-3 py-1 rounded-full text-xs border-2 border-slate-800 uppercase">สรุปใจความสำคัญ (Cheat Sheet)</span>
+                    <h4 class="text-xl font-black text-slate-800">กฎมหัศจรรย์ของคำนามสำหรับ ป.6</h4>
+                    
+                    <div class="space-y-4 text-xs sm:text-sm text-slate-700">
+                        <div class="bg-white p-3.5 rounded-xl border-2 border-slate-800 shadow-[0_4px_0_0_#2d3748]">
+                            <p class="font-bold text-indigo-600">🥚 Countable Nouns (นามนับได้):</p>
+                            <p class="mt-1 text-slate-600 text-xs leading-relaxed">สามารถนับเป็นชิ้นชิ้นหรือเป็นฟองได้โดยตรง มีทั้งรูปเอกพจน์ (Singular) และพหูพจน์ (Plural)</p>
+                            <p class="mt-1 font-semibold text-xs bg-slate-100 p-1 rounded">ตัวอย่าง: a banana, three eggs, five apples</p>
+                        </div>
+                        
+                        <div class="bg-white p-3.5 rounded-xl border-2 border-slate-800 shadow-[0_4px_0_0_#2d3748]">
+                            <p class="font-bold text-amber-600">🥛 Uncountable Nouns (นามนับไม่ได้):</p>
+                            <p class="mt-1 text-slate-600 text-xs leading-relaxed">มักเป็นของเหลว ก๊าซ หรือวัสดุผงละเอียด ไม่สามารถเติม s/es หรือใส่ตัวเลขนับนำหน้าได้ตรงๆ</p>
+                            <p class="mt-1 font-semibold text-xs bg-slate-100 p-1 rounded">ตัวอย่าง: milk, water, bread, rice, sugar</p>
+                        </div>
+
+                        <div class="bg-white p-3.5 rounded-xl border-2 border-slate-800 shadow-[0_4px_0_0_#2d3748]">
+                            <p class="font-bold text-emerald-600">🛒 Quantifiers (การทำให้เป็นพหูพจน์):</p>
+                            <p class="mt-1 text-slate-600 text-xs leading-relaxed">ต้องเอาไปใส่ภาชนะตวงบอกปริมาณ หรือนับลักษณนาม</p>
+                            <p class="mt-1 font-semibold text-xs bg-emerald-50 p-1 rounded">ตัวอย่าง: two bottles of water, five loaves of bread</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEAMING_CHUNK: Page 3 - Interactive Discussion Board... -->
+        <!-- PAGE 3: DISCUSSION (Student Interactive Forums - Sandbox Mode) -->
+        <section id="content-discussion" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-xl mx-auto space-y-3">
+                <span class="bg-indigo-100 text-indigo-800 border-2 border-slate-800 font-extrabold px-3.5 py-1 rounded-full text-xs uppercase">ศูนย์ระดมความคิดและวางแผน</span>
+                <h3 class="text-3xl font-black text-slate-800">กระดานความเห็น แลกเปลี่ยนกู้วิกฤต</h3>
+                <p class="text-sm text-slate-500">ร่วมพิมพ์แชร์ข้อคิดเห็นกับเพื่อนๆ ในชั้นเรียนว่าเราจะร่วมมือกันแก้ข้อสับสนของเชฟอย่างไรดี</p>
+            </div>
+
+            <!-- Thread comment generation input -->
+            <div class="clay-card p-6 max-w-3xl mx-auto space-y-4">
+                <h4 class="font-black text-slate-800 text-base"><i class="fas fa-edit text-indigo-500 mr-1.5"></i> เสนอข้อคิดเห็นเพิ่มเติมของคุณ:</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" id="forum-name" placeholder="ชื่อเล่นของคุณ (เช่น น้องมีน)" class="clay-input w-full px-4 py-3 text-sm">
+                    <input type="text" id="forum-class" placeholder="ชั้นประถมศึกษาปีที่ (เช่น ป.6/3 เลขที่ 5)" class="clay-input w-full px-4 py-3 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-2">เลือกสัญลักษณ์การ์ตูนประจำตัว (Avatar Icon):</label>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="selectAvatar('avatar-cat', '🐱')" id="avatar-cat" class="avatar-option clay-btn clay-btn-light w-10 h-10 text-lg rounded-full border-2 border-slate-800 !shadow-[0_2px_0_0_#2d3748] tab-active">🐱</button>
+                        <button onclick="selectAvatar('avatar-dog', '🐶')" id="avatar-dog" class="avatar-option clay-btn clay-btn-light w-10 h-10 text-lg rounded-full border-2 border-slate-800 !shadow-[0_2px_0_0_#2d3748]">🐶</button>
+                        <button onclick="selectAvatar('avatar-fox', '🦊')" id="avatar-fox" class="avatar-option clay-btn clay-btn-light w-10 h-10 text-lg rounded-full border-2 border-slate-800 !shadow-[0_2px_0_0_#2d3748]">🦊</button>
+                        <button onclick="selectAvatar('avatar-lion', '🦁')" id="avatar-lion" class="avatar-option clay-btn clay-btn-light w-10 h-10 text-lg rounded-full border-2 border-slate-800 !shadow-[0_2px_0_0_#2d3748]">🦁</button>
+                        <button onclick="selectAvatar('avatar-bear', '🐻')" id="avatar-bear" class="avatar-option clay-btn clay-btn-light w-10 h-10 text-lg rounded-full border-2 border-slate-800 !shadow-[0_2px_0_0_#2d3748]">🐻</button>
+                    </div>
+                </div>
+                <div>
+                    <textarea id="forum-comment" rows="3" placeholder="เขียนข้อเสนอแนะความร่วมมือ เช่น 'ผมคิดว่าเชฟสมรักษ์ต้องเปลี่ยนจากสั่ง 'milks' เป็น 'cartons of milk' ครับเพราะนักเรียนจะได้แบ่งกล่องดื่มกันได้สะดวก...'" class="clay-input w-full px-4 py-3 text-sm"></textarea>
+                </div>
+                <button onclick="addCommentToBoard()" class="clay-btn clay-btn-indigo px-6 py-3 w-full text-sm font-black">
+                    <i class="fas fa-paper-plane mr-2"></i> แขวนโพสต์ของฉันลงกระดานโรงเรียน
+                </button>
+            </div>
+
+            <!-- Active Mock Discussion Forums -->
+            <div class="max-w-3xl mx-auto space-y-4">
+                <h4 class="font-black text-slate-800 text-lg flex items-center gap-2"><i class="fas fa-users-viewfinder text-slate-600"></i> กระดานแลกเปลี่ยนไอเดียแบบจำลองเสมือนจริง</h4>
+                <div id="discussion-posts-list" class="space-y-4">
+                    <!-- Dynamic comment inserts here -->
+                    <div class="clay-card p-5 bg-white flex gap-4 items-start border-slate-800">
+                        <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center border-2 border-slate-800 shadow-[0_4px_0_0_#2d3748] text-2xl shrink-0">🐻</div>
+                        <div class="space-y-1.5 flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-black text-slate-800 text-sm">น้องกาย ป.6/1</span>
+                                <span class="text-[10px] text-slate-400 font-semibold bg-slate-100 px-2 py-0.5 rounded-full">3 นาทีที่แล้ว</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                "เรื่องน้ำดื่ม (Water) เป็นคำนามนับไม่ได้ในภาษาอังกฤษแน่ๆ ครับ ถ้าเชฟเขียนออเดอร์ '120 waters' บริษัทจึงส่งถังบรรจุน้ำขนาดใหญ่สำหรับใช้เกษตรกรรมมาให้ 555 เราควรแก้ไขด้วยการสั่งซื้อหน่วย <strong>'bottles of water'</strong> (น้ำดื่มขวดบรรจุสุขอนามัย) สำหรับแจกเด็กๆ 120 คนครับ!"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="clay-card p-5 bg-white flex gap-4 items-start border-slate-800">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-2xl flex items-center justify-center border-2 border-slate-800 shadow-[0_4px_0_0_#2d3748] text-2xl shrink-0">🦊</div>
+                        <div class="space-y-1.5 flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-black text-slate-800 text-sm">น้องแพรว ป.6/2</span>
+                                <span class="text-[10px] text-slate-400 font-semibold bg-slate-100 px-2 py-0.5 rounded-full">15 นาทีที่แล้ว</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                "ขนมปัง (Bread) ต่างประเทศก็นับไม่ได้ด้วยค่ะ! การใส่ s เป็น '60 breads' จึงเป็นความเข้าใจที่ผิดหลักภาษาอังกฤษ แนะนำให้เพื่อนๆ เปลี่ยนไปเป็น <strong>'loaves of bread'</strong> เพื่อสั่งเป็นแถวแล้วนำมาหั่นแซนวิชปิ้งแจกจ่ายรอบกองไฟ จะประหยัดงบได้เยอะขึ้นด้วยค่ะ!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEAMING_CHUNK: Page 4 - Budgeting & Proposal Form... -->
+        <!-- PAGE 4: SUBMIT SOLUTION (Interactive Order and Budget Form) -->
+        <section id="content-submit" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-xl mx-auto space-y-3">
+                <span class="bg-indigo-100 text-indigo-800 border-2 border-slate-800 font-extrabold px-3.5 py-1 rounded-full text-xs uppercase">ยื่นข้อเสนอแก้ไขวิกฤตการณ์</span>
+                <h3 class="text-3xl font-black text-slate-800">ใบออเดอร์กู้ภัยและงบประมาณโรงครัว</h3>
+                <p class="text-sm text-slate-500">กรอกชื่อกลุ่มของคุณพร้อมทำการจัดคู่ลักษณนามให้เหมาะสมและรักษาให้อยู่ภายใต้กรอบวงเงินงบประมาณ 15,000 บาท</p>
+            </div>
+
+            <!-- Dynamic Interactive Spreadsheet Panel -->
+            <div class="clay-card p-6 sm:p-8 max-w-4xl mx-auto space-y-6">
+                <div class="bg-indigo-50 border-4 border-indigo-200 rounded-2xl p-4 flex gap-3 items-start text-xs sm:text-sm text-indigo-900 leading-relaxed">
+                    <i class="fas fa-magic-wand-sparkles text-indigo-600 text-lg mt-0.5"></i>
+                    <div>
+                        <p class="font-extrabold">คำแนะนำระบบควบคุมและแก้ไขออเดอร์:</p>
+                        <p class="mt-1 text-slate-600">วิเคราะห์คำนามนับไม่ได้แต่ละแถวด้านล่าง เลือกหน่วยลักษณนาม (Quantifiers) ให้ตรงตามหลักภาษา และระบุจำนวนซื้อสินค้า ระบบจำลองจะคิดงบประมาณที่คงเหลือตามเวลาจริง (Real-Time Budget Tracking) โดยอัตโนมัติ!</p>
+                    </div>
+                </div>
+
+                <!-- Personal identification inputs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 uppercase mb-2">ชื่อทีมกู้ภัย / นักเรียนพิทักษ์ไวยากรณ์</label>
+                        <input type="text" id="prop-name" placeholder="เช่น ทีมผู้จัดการพิทักษ์ป.6" class="clay-input w-full px-4 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 uppercase mb-2">กลุ่มพิจารณา / ชั้นและเลขที่</label>
+                        <input type="text" id="prop-class" placeholder="เช่น ชั้น ป.6/2 เลขที่ 10-12" class="clay-input w-full px-4 py-2.5 text-sm">
+                    </div>
+                </div>
+
+                <!-- Live Budget Dashboard Widget -->
+                <div class="bg-slate-800 border-4 border-slate-900 text-white p-5 rounded-2xl space-y-3">
+                    <div class="flex items-center justify-between text-sm sm:text-base font-black">
+                        <span><i class="fas fa-coins text-yellow-400 mr-1.5"></i> งบประมาณคงเหลือคงคลัง:</span>
+                        <span id="budget-value" class="text-2xl text-yellow-300">15,000 บาท</span>
+                    </div>
+                    <!-- Live progress visual tracking bar -->
+                    <div class="w-full bg-slate-700 h-4 rounded-full overflow-hidden border-2 border-slate-900">
+                        <div id="budget-progress" class="bg-emerald-500 h-full w-full transition-all duration-300"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-400 font-bold">
+                        <span>ขั้นต่ำ: 0 บาท</span>
+                        <span>ยอดใช้ไป: <span id="budget-used" class="text-rose-400">0</span> บาท</span>
+                        <span>สูงสุด: 15,000 บาท</span>
+                    </div>
+                </div>
+
+                <hr class="border-t-4 border-slate-100">
+
+                <!-- Interactive Ordering Grid -->
+                <div class="space-y-4">
+                    <h4 class="font-black text-slate-800 text-base flex items-center gap-2"><i class="fas fa-basket-shopping text-emerald-500"></i> ตารางตรวจสอบแก้คำศัพท์และออเดอร์จัดจ้าง</h4>
+                    
+                    <!-- Row 1: Milk -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-50 p-4 rounded-2xl border-4 border-slate-200">
+                        <div class="md:col-span-3 text-sm font-black text-slate-800 flex items-center gap-2">
+                            <span class="text-xl">🥛</span> <span>นมสด (Milk)</span>
+                        </div>
+                        <div class="md:col-span-5">
+                            <select id="quantifier-milk" onchange="calculateOrderFormBudget()" class="clay-input w-full px-3 py-2 text-xs">
+                                <option value="">-- เลือกหน่วยพหูพจน์ที่เหมาะ --</option>
+                                <option value="wrong1">pieces of milk (ชิ้นนม)</option>
+                                <option value="wrong2">loaves of milk (นมเป็นแถว)</option>
+                                <option value="correct">cartons of milk (นมกล่องกระดาษพกพาสุขภาพ) *ชิ้นละ 15 บาท</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-4">
+                            <input type="number" id="qty-milk" value="120" oninput="calculateOrderFormBudget()" class="clay-input w-full px-3 py-2 text-xs" placeholder="จำนวนที่ต้องการสั่งซื้อ">
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Bread -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-50 p-4 rounded-2xl border-4 border-slate-200">
+                        <div class="md:col-span-3 text-sm font-black text-slate-800 flex items-center gap-2">
+                            <span class="text-xl">🍞</span> <span>ขนมปัง (Bread)</span>
+                        </div>
+                        <div class="md:col-span-5">
+                            <select id="quantifier-bread" onchange="calculateOrderFormBudget()" class="clay-input w-full px-3 py-2 text-xs">
+                                <option value="">-- เลือกหน่วยพหูพจน์ที่เหมาะ --</option>
+                                <option value="wrong1">cups of bread (ถ้วยขนมปัง)</option>
+                                <option value="correct">loaves of bread (ขนมปังปิ้งเป็นแถวยักษ์) *แถวละ 45 บาท</option>
+                                <option value="wrong2">bottles of bread (ขวดขนมปัง)</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-4">
+                            <input type="number" id="qty-bread" value="10" oninput="calculateOrderFormBudget()" class="clay-input w-full px-3 py-2 text-xs" placeholder="จำนวนที่ต้องการสั่งซื้อ">
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Water -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-50 p-4 rounded-2xl border-4 border-slate-200">
+                        <div class="md:col-span-3 text-sm font-black text-slate-800 flex items-center gap-2">
+                            <span class="text-xl">💧</span> <span>น้ำสะอาด (Water)</span>
+                        </div>
+                        <div class="md:col-span-5">
+                            <select id="quantifier-water" onchange="calculateOrderFormBudget()" class="clay-input w-full px-3 py-2 text-xs">
+                                <option value="">-- เลือกหน่วยพหูพจน์ที่เหมาะ --</option>
+                                <option value="correct">bottles of water (ขวดน้ำดื่มส่วนตัวพกพาง่าย) *ขวดละ 10 บาท</option>
+                                <option value="wrong1">pieces of water (ชิ้นน้ำเปล่า)</option>
+                                <option value="wrong2">slices of water (สไลซ์น้ำเปล่า)</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-4">
+                            <input type="number" id="qty-water" value="120" oninput="calculateOrderFormBudget()" class="clay-input w-full px-3 py-2 text-xs" placeholder="จำนวนที่ต้องการสั่งซื้อ">
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Rice -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-50 p-4 rounded-2xl border-4 border-slate-200">
+                        <div class="md:col-span-3 text-sm font-black text-slate-800 flex items-center gap-2">
+                            <span class="text-xl">🍚</span> <span>ข้าวสาร (Rice)</span>
+                        </div>
+                        <div class="md:col-span-5">
+                            <select id="quantifier-rice" onchange="calculateOrderFormBudget()" class="clay-input w-full px-3 py-2 text-xs">
+                                <option value="">-- เลือกหน่วยพหูพจน์ที่เหมาะ --</option>
+                                <option value="wrong1">cups of rice (ถ้วยข้าวสารแกง)</option>
+                                <option value="wrong2">glasses of rice (แก้วข้าวสาร)</option>
+                                <option value="correct">bags of rice (กระสอบข้าวสารบรรจุโรงอาหาร) *กระสอบละ 400 บาท</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-4">
+                            <input type="number" id="qty-rice" value="5" oninput="calculateOrderFormBudget()" class="clay-input w-full px-3 py-2 text-xs" placeholder="จำนวนที่ต้องการสั่งซื้อ">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explanation / Justification of decision -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-black text-slate-700 uppercase">อธิบายแผนการกู้ชีพและจัดสรรทรัพยากร (Brief Project Explanation)</label>
+                    <textarea id="prop-desc" rows="3" placeholder="เขียนสรุปถึงผู้อำนวยการ เช่น 'กลุ่มเราได้คำนวณการใช้ขวดน้ำกล่องและกระสอบข้าวสารใหม่ให้พอสำหรับ 120 คน เพื่อไม่ให้ออเดอร์สูญเปล่าและประหยัดไปได้หลายบาทเพื่อจัดซื้อของใช้อื่นๆ ครับ...'" class="clay-input w-full px-4 py-3 text-sm"></textarea>
+                </div>
+
+                <button onclick="submitPBLProposal()" class="clay-btn clay-btn-emerald px-6 py-4 w-full text-md font-black">
+                    <i class="fas fa-file-export mr-2"></i> ยื่นใบออเดอร์กู้ชีพเสนอผู้อำนวยการแคมป์
+                </button>
+            </div>
+
+            <!-- Visual popup for Success Feedback after Submit -->
+            <div id="proposal-certified-success" class="hidden clay-card max-w-3xl mx-auto p-6 sm:p-8 bg-emerald-50 border-emerald-500 relative shadow-[0_12px_0_0_#064e3b] animate-float">
+                <button onclick="closePBLFeedback()" class="absolute top-4 right-4 text-slate-800 hover:text-slate-900 font-extrabold text-2xl"><i class="fas fa-times-circle"></i></button>
+                <div class="flex flex-col items-center text-center space-y-4">
+                    <div class="w-16 h-16 bg-emerald-500 text-white rounded-full flex items-center justify-center border-4 border-slate-800 shadow-[0_4px_0_0_#2d3748] text-3xl animate-bounce">
+                        <i class="fas fa-stamp"></i>
+                    </div>
+                    <h4 class="text-2xl font-black text-emerald-800">ยื่นโครงการสำเร็จ! ผ่านการอนุมัติระดับดีเยี่ยม</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed max-w-lg">
+                        ยอดเยี่ยมมาก! ผู้อำนวยการและเชฟตรวจสอบความคุ้มค่าและพิกัดความถูกต้องทางไวยากรณ์ตามหน่วยลักษณนามพหูพจน์ของคุณแล้ว พบว่าความหมายถูกต้อง และบริหารงบประมาณได้เหมาะสม ค่ายเปิดเทอมนี้รอดชีวิตได้แน่นอน!
+                    </p>
+                    <div id="proposal-receipt" class="bg-white p-4 rounded-2xl border-4 border-slate-800 text-xs text-left w-full space-y-1.5 text-slate-700">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEAMING_CHUNK: Page 5 - Self Evaluation Rubric... -->
+        <!-- PAGE 5: SELF-EVALUATION (Scorecards, Academic Rubrics, Self assessment sliders) -->
+        <section id="content-evaluation" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-xl mx-auto space-y-3">
+                <span class="bg-indigo-100 text-indigo-800 border-2 border-slate-800 font-extrabold px-3.5 py-1 rounded-full text-xs uppercase">ประเมินผลสัมฤทธิ์</span>
+                <h3 class="text-3xl font-black text-slate-800">เกณฑ์คะแนนและการประเมินตนเอง</h3>
+                <p class="text-sm text-slate-500">ตรวจสอบความพร้อมทางวิชาการและรับฟีดแบ็คทันทีจากเกณฑ์รูบริกระดับชาติสำหรับการเรียนรู้สะท้อนคิด</p>
+            </div>
+
+            <!-- Dynamic Evaluation Rubrics Board -->
+            <div class="clay-card p-6 sm:p-8 overflow-x-auto space-y-4">
+                <h4 class="font-black text-slate-800 text-base"><i class="fas fa-award text-yellow-500 mr-1.5"></i> เกณฑ์เกรดรูบริกวิชาการ (Academic Evaluation Rubric)</h4>
+                
+                <table class="min-w-full text-xs sm:text-sm text-left">
+                    <thead>
+                        <tr class="bg-slate-100 border-b-4 border-slate-800 text-slate-800">
+                            <th class="p-4 font-black">เกณฑ์การชี้วัด</th>
+                            <th class="p-4 font-black text-rose-600">ปรับปรุง (1 คะแนน)</th>
+                            <th class="p-4 font-black text-amber-600">พอใช้ (2 คะแนน)</th>
+                            <th class="p-4 font-black text-emerald-600">ดีเยี่ยม (3 คะแนน)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-600 font-semibold">
+                        <tr>
+                            <td class="p-4 font-black text-slate-800">1. การจัดแยกประเภทคำนาม (Noun Classification)</td>
+                            <td class="p-4">แยกนามนับได้และไม่ได้ผิดพลาดเยอะกว่า 4 จุดขึ้นไป</td>
+                            <td class="p-4">แยกประเภทได้ถูกต้องส่วนใหญ่ ผิดพลาดเล็กน้อย 1-3 ตัว</td>
+                            <td class="p-4">จัดแยกคำนามนับได้และไม่ได้ถูกต้องร้อยเปอร์เซ็นต์</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-black text-slate-800">2. การเลือกใช้หน่วยนับ (Quantifiers Match)</td>
+                            <td class="p-4">ระบุภาชนะและหน่วยบอกพหูพจน์ไม่ตรงจุดเลย</td>
+                            <td class="p-4">เลือกหน่วยลักษณนามได้เหมาะสมเกือบทั้งหมด</td>
+                            <td class="p-4">ระบุหน่วยตรงจุดและเป็นพหูพจน์สากลอย่างแม่นยำ</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-black text-slate-800">3. สัมพันธภาพงบประมาณ (Budget Management)</td>
+                            <td class="p-4">งบประมาณทะลุ 15,000 หรือเหลือเงินไม่คุ้มค่าวัตถุดิบ</td>
+                            <td class="p-4">คำนวณงบประมาณได้เหมาะสมตามจำนวนเป้าหมายนักเรียน</td>
+                            <td class="p-4">คำนวณงบประมาณได้เป๊ะ เฉลี่ยจ่ายประหยัด งบไม่เกิน</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Interactive self feedback card with visual sliders -->
+            <div class="clay-card p-6 sm:p-8 max-w-2xl mx-auto space-y-6">
+                <h4 class="font-black text-slate-800 text-base"><i class="fas fa-heart text-rose-500 mr-1.5"></i> สรุปสะท้อนคิดและความสุขในบทเรียน</h4>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 uppercase mb-2">ฉันมั่นใจว่าสามารถแยกความแตกต่างของคำนามนับได้และไม่ได้ในชีวิตจริงในระดับใด?</label>
+                        <input type="range" id="rating-1" min="1" max="10" value="5" class="w-full accent-indigo-600">
+                        <div class="flex justify-between text-[10px] text-slate-400 font-bold mt-1">
+                            <span>ยังต้องติวเพิ่มนะ</span>
+                            <span>เข้าใจปานกลาง</span>
+                            <span>แม่นยำระดับปรมาจารย์!</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-black text-slate-700 uppercase mb-2">ฉันชื่นชอบการร่วมเรียนรู้ผ่านการจัดแจงแก้สถานการณ์ (PBL) นี้มากเพียงใด?</label>
+                        <input type="range" id="rating-2" min="1" max="10" value="5" class="w-full accent-indigo-600">
+                        <div class="flex justify-between text-[10px] text-slate-400 font-bold mt-1">
+                            <span>ยังไม่ค่อยมีอารมณ์</span>
+                            <span>สนุกปานกลาง</span>
+                            <span>อินและตื่นเต้นกับบทเรียนมาก!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="calculateSelfReflectionGrade()" class="clay-btn clay-btn-indigo px-6 py-3 w-full text-sm font-black">
+                    <i class="fas fa-chart-line mr-2"></i> ส่งแบบสะท้อนรายงานผลวิชาการตนเอง
+                </button>
+
+                <div id="self-reflection-report" class="hidden bg-slate-50 border-4 border-slate-200 rounded-2xl p-4 text-center space-y-2">
+                    <!-- Updated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- STEAMING_CHUNK: Page 6 - Interactive Arcade Game Section... -->
+        <!-- PAGE 6: GAME CHALLENGE (Arcade Game Arena) -->
+        <section id="content-game" class="tab-content hidden space-y-8">
+            <div class="text-center max-w-xl mx-auto space-y-3">
+                <span class="bg-indigo-100 text-indigo-800 border-2 border-slate-800 font-extrabold px-3.5 py-1 rounded-full text-xs uppercase">ศูนย์เกมคลังพลาซ่า</span>
+                <h3 class="text-3xl font-black text-slate-800">เกมคัดแยกเสบียง แสนสนุก</h3>
+                <p class="text-sm text-slate-500">ทบทวนคำศัพท์อย่างว่องไว! ผลักดันหรือแตะคีย์บอร์ดซ้ายขวาเพื่อคัดแยกวัตถุดิบเข้าตะกร้าไวยากรณ์ก่อนหมดเวลา 60 วินาที</p>
+            </div>
+
+            <!-- High Quality Game Screen Area -->
+            <div class="max-w-4xl mx-auto bg-slate-900 border-8 border-slate-800 rounded-3xl p-4 sm:p-6 shadow-[0_16px_0_0_#2d3748] relative overflow-hidden">
+                
+                <!-- Game Over overlay Panel -->
+                <div id="game-over-modal" class="absolute inset-0 bg-slate-950/95 z-30 flex flex-col items-center justify-center p-6 text-center text-white hidden">
+                    <div class="text-5xl mb-4">🏆</div>
+                    <h3 class="text-3xl font-black text-yellow-400 leading-tight">บันทึกยอดพิทักษ์เสบียงค่ายเสร็จสิ้น!</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-md">วัตถุดิบทำปาร์ตี้รอบกองไฟของโรงเรียนได้รับการช่วยเหลือเรียบร้อยแล้ว!</p>
+
+                    <div class="grid grid-cols-3 gap-3 my-6 max-w-sm w-full">
+                        <div class="bg-slate-800 p-3 rounded-2xl border-4 border-slate-700">
+                            <span class="text-[10px] text-slate-400 font-bold block uppercase">คะแนนพิทักษ์</span>
+                            <span id="final-score" class="text-3xl font-black text-yellow-400">0</span>
+                        </div>
+                        <div class="bg-slate-800 p-3 rounded-2xl border-4 border-slate-700">
+                            <span class="text-[10px] text-slate-400 font-bold block uppercase">คัดแยกถูกต้อง</span>
+                            <span id="final-correct" class="text-3xl font-black text-emerald-400">0</span>
+                        </div>
+                        <div class="bg-slate-800 p-3 rounded-2xl border-4 border-slate-700">
+                            <span class="text-[10px] text-slate-400 font-bold block uppercase">ความไวเฉลี่ย</span>
+                            <span id="final-speed" class="text-2xl font-black text-cyan-400">0s</span>
+                        </div>
+                    </div>
+
+                    <div id="game-rank-banner" class="bg-slate-800 border-2 border-slate-700 text-indigo-200 text-xs p-3 rounded-xl mb-6 max-w-sm w-full font-bold">
+                        <!-- Loaded dynamically -->
+                    </div>
+
+                    <button onclick="startGameEngine()" class="clay-btn clay-btn-yellow px-6 py-3 text-sm">
+                        <i class="fas fa-redo mr-2"></i> ร่วมเล่นท้าทายใหม่อีกครั้ง
+                    </button>
+                </div>
+
+                <!-- Game Start Overlay Panel -->
+                <div id="game-start-modal" class="absolute inset-0 bg-slate-950/90 z-20 flex flex-col items-center justify-center p-6 text-center text-white">
+                    <div class="w-16 h-16 bg-yellow-400 text-slate-800 border-4 border-slate-800 rounded-3xl flex items-center justify-center text-3xl mb-4 animate-bounce">
+                        <i class="fas fa-truck-moving"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-yellow-400">The Kitchen Sorter</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-md">
+                        ช่วยเชฟสมรักษ์จำแนกคลังวัตถุดิบ! เลือกผลักดันวัตถุดิบไปทางซ้าย <strong class="text-emerald-400">"Countable" (นามนับได้)</strong> หรือ ไปทางขวา <strong class="text-amber-400">"Uncountable" (นามนับไม่ได้)</strong> ให้แม่นยำเพื่อรับแต้มสูงสุด!
+                    </p>
+                    <button onclick="startGameEngine()" class="mt-6 clay-btn clay-btn-emerald px-8 py-3.5 text-md font-black">
+                        <i class="fas fa-play mr-2"></i> เริ่มช่วยโรงครัวจัดวัตถุดิบ
+                    </button>
+                </div>
+
+                <!-- Active Dashboard overlay -->
+                <div class="flex items-center justify-between border-b-4 border-slate-800 pb-3 mb-4 text-white">
+                    <div class="flex gap-2">
+                        <span class="bg-slate-800 px-3 py-1.5 rounded-xl border-2 border-slate-700 text-xs font-black">
+                            คะแนนสะสม: <span id="board-score" class="text-yellow-400 font-extrabold text-base ml-1">0</span>
+                        </span>
+                        <span id="bonus-badge" class="hidden bg-rose-500 text-white px-2.5 py-1 rounded-xl text-[10px] font-black border-2 border-slate-700 animate-pulse">
+                            🔥 BONUS x50!
+                        </span>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-slate-400 uppercase mr-1.5">เวลาคงคลัง:</span>
+                        <span id="board-timer" class="bg-rose-500/20 text-rose-400 font-black text-base px-3 py-1 rounded-lg border-2 border-rose-500/50">60</span>
+                    </div>
+                </div>
+
+                <!-- Main Canvas Game Platform -->
+                <div class="relative w-full h-[320px] bg-slate-950 rounded-2xl overflow-hidden flex items-center justify-center">
+                    <canvas id="canvas-arena" class="absolute inset-0 w-full h-full block"></canvas>
+                    
+                    <!-- Floating Target Card overlay -->
+                    <div id="game-target-card" class="relative z-10 flex flex-col items-center justify-center space-y-3 transition-transform duration-150 transform scale-100">
+                        <div id="item-emoji" class="text-6xl drop-shadow-[0_8px_16px_rgba(255,255,255,0.2)] animate-bounce">🍎</div>
+                        <div class="bg-slate-900/95 border-2 border-white/20 backdrop-blur-md px-6 py-2.5 rounded-2xl shadow-2xl text-center min-w-[140px]">
+                            <h4 id="item-english" class="text-white text-lg font-black tracking-wide uppercase">Apple</h4>
+                            <span id="item-thai" class="text-indigo-300 text-[10px] font-bold">แอปเปิ้ล</span>
+                        </div>
+                    </div>
+
+                    <!-- Baskets Guide tags overlay -->
+                    <div class="absolute bottom-4 left-4 bg-emerald-500/10 border-2 border-emerald-500/30 text-emerald-400 text-[10px] sm:text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 font-bold">
+                        <i class="fas fa-apple-whole"></i>
+                        <span>Countable (ซ้าย)</span>
+                    </div>
+                    <div class="absolute bottom-4 right-4 bg-amber-500/10 border-2 border-amber-500/30 text-amber-400 text-[10px] sm:text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 font-bold">
+                        <i class="fas fa-droplet"></i>
+                        <span>Uncountable (ขวา)</span>
+                    </div>
+                </div>
+
+                <!-- Bubbly Control Buttons -->
+                <div class="grid grid-cols-2 gap-4 mt-4">
+                    <button onclick="classifyItemDecision(true)" class="clay-btn clay-btn-emerald py-4 px-6 text-xs sm:text-sm font-black">
+                        <i class="fas fa-arrow-left mr-2"></i> COUNTABLE (นับได้)
+                    </button>
+                    <button onclick="classifyItemDecision(false)" class="clay-btn clay-btn-yellow py-4 px-6 text-xs sm:text-sm font-black">
+                        UNCOUNTABLE (นับไม่ได้) <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- STEAMING_CHUNK: Setting up Footer and Copyright details... -->
+    <!-- Footer copyright section -->
+    <footer class="bg-white border-t-8 border-slate-800 py-6 text-center text-xs text-slate-500 px-4">
+        <div class="max-w-7xl mx-auto space-y-1.5">
+            <p class="font-extrabold text-slate-700 text-sm"><i class="fas fa-graduation-cap text-indigo-500"></i> โครงการการเรียนรู้วิกฤตการณ์ภาษาอังกฤษแบบยึดปัญหาเป็นหลัก (ป.6 PBL Curriculum)</p>
+            <p class="font-bold">ค่ายฤดูร้อนกู้ภัยไวยากรณ์โรงเรียน - ปิดงบประมาณและลักษณนามให้เที่ยงตรงสากล © 2026</p>
+        </div>
+    </footer>
+
+    <!-- STEAMING_CHUNK: Initializing Audio and State Scripts... -->
+    <script>
+    // State of page navigation and UI configuration
+    let activeTabId = 'home';
+    let selectedAvatarChar = '🐱';
+
+    // Sound Synthesizer via Web Audio API (Guarantees zero network breakage)
+    const audioContextInstance = new (window.AudioContext || window.webkitAudioContext)();
+    function triggerAudioEffect(category) {
+        if (!audioContextInstance) return;
+        if (audioContextInstance.state === 'suspended') {
+            audioContextInstance.resume();
+        }
+
+        const oscNode = audioContextInstance.createOscillator();
+        const gainNode = audioContextInstance.createGain();
+        oscNode.connect(gainNode);
+        gainNode.connect(audioContextInstance.destination);
+
+        if (category === 'click') {
+            oscNode.type = 'sine';
+            oscNode.frequency.setValueAtTime(350, audioContextInstance.currentTime);
+            oscNode.frequency.exponentialRampToValueAtTime(700, audioContextInstance.currentTime + 0.1);
+            gainNode.gain.setValueAtTime(0.08, audioContextInstance.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContextInstance.currentTime + 0.1);
+            oscNode.start();
+            oscNode.stop(audioContextInstance.currentTime + 0.1);
+        } else if (category === 'success') {
+            oscNode.type = 'triangle';
+            oscNode.frequency.setValueAtTime(523.25, audioContextInstance.currentTime); // C5
+            oscNode.frequency.setValueAtTime(659.25, audioContextInstance.currentTime + 0.08); // E5
+            oscNode.frequency.setValueAtTime(783.99, audioContextInstance.currentTime + 0.16); // G5
+            oscNode.frequency.setValueAtTime(1046.50, audioContextInstance.currentTime + 0.24); // C6
+            gainNode.gain.setValueAtTime(0.12, audioContextInstance.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContextInstance.currentTime + 0.4);
+            oscNode.start();
+            oscNode.stop(audioContextInstance.currentTime + 0.4);
+        } else if (category === 'fail') {
+            oscNode.type = 'sawtooth';
+            oscNode.frequency.setValueAtTime(150, audioContextInstance.currentTime);
+            oscNode.frequency.linearRampToValueAtTime(80, audioContextInstance.currentTime + 0.2);
+            gainNode.gain.setValueAtTime(0.15, audioContextInstance.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContextInstance.currentTime + 0.25);
+            oscNode.start();
+            oscNode.stop(audioContextInstance.currentTime + 0.25);
+        } else if (category === 'complete') {
+            oscNode.type = 'sine';
+            oscNode.frequency.setValueAtTime(440, audioContextInstance.currentTime); // A4
+            oscNode.frequency.setValueAtTime(554.37, audioContextInstance.currentTime + 0.1); // C#5
+            oscNode.frequency.setValueAtTime(659.25, audioContextInstance.currentTime + 0.2); // E5
+            oscNode.frequency.setValueAtTime(880.00, audioContextInstance.currentTime + 0.3); // A5
+            gainNode.gain.setValueAtTime(0.15, audioContextInstance.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContextInstance.currentTime + 0.55);
+            oscNode.start();
+            oscNode.stop(audioContextInstance.currentTime + 0.55);
+        }
+    }
+
+    // Tab view switcher system
+    function switchTab(targetId) {
+        activeTabId = targetId;
+        triggerAudioEffect('click');
+
+        // Toggle page display elements
+        document.querySelectorAll('.tab-content').forEach(section => {
+            section.classList.add('hidden');
+            section.classList.remove('block');
+        });
+        document.getElementById(`content-${targetId}`).classList.remove('hidden');
+        document.getElementById(`content-${targetId}`).classList.add('block');
+
+        // Apply visual button styles
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('tab-active');
+        });
+        const selectedBtn = document.getElementById(`tab-${targetId}`);
+        if (selectedBtn) {
+            selectedBtn.classList.add('tab-active');
+        }
+
+        // Collapse mobile menu if toggled
+        document.getElementById('mobile-menu').classList.add('hidden');
+
+        // Specific actions for pages
+        if (targetId !== 'game') {
+            stopGameSession();
+        } else {
+            resizeGameCanvas();
+        }
+    }
+
+    // Toggle menu dropdown on small layouts
+    function toggleMobileMenu() {
+        triggerAudioEffect('click');
+        const mPanel = document.getElementById('mobile-menu');
+        mPanel.classList.toggle('hidden');
+    }
+
+    // Forum Avatar selective state
+    function selectAvatar(btnId, emojiChar) {
+        triggerAudioEffect('click');
+        selectedAvatarChar = emojiChar;
+        document.querySelectorAll('.avatar-option').forEach(btn => {
+            btn.classList.remove('tab-active');
+        });
+        document.getElementById(btnId).classList.add('tab-active');
+    }
+
+    // Forum dynamic commentary submissions
+    function addCommentToBoard() {
+        const nameInput = document.getElementById('forum-name');
+        const classInput = document.getElementById('forum-class');
+        const commentTxt = document.getElementById('forum-comment');
+
+        const nameVal = nameInput.value.trim();
+        const classVal = classInput.value.trim();
+        const commentVal = commentTxt.value.trim();
+
+        if (!nameVal || !classVal || !commentVal) {
+            triggerAudioEffect('fail');
+            alert('โปรดระบุชื่อผู้ใช้งาน ชั้นเรียน และข้อเสนอแนะให้สมบูรณ์ด้วยนะคะน้องๆ!');
+            return;
+        }
+
+        triggerAudioEffect('success');
+
+        const itemCard = document.createElement('div');
+        itemCard.className = "clay-card p-5 bg-indigo-50/50 flex gap-4 items-start border-slate-800 transition transform hover:scale-[1.01]";
+        itemCard.innerHTML = `
+            <div class="w-12 h-12 bg-indigo-200 rounded-2xl flex items-center justify-center border-2 border-slate-800 shadow-[0_4px_0_0_#2d3748] text-2xl shrink-0">${selectedAvatarChar}</div>
+            <div class="space-y-1.5 flex-1 text-slate-800">
+                <div class="flex items-center justify-between font-bold">
+                    <span class="font-black text-slate-800 text-sm">${nameVal} (${classVal})</span>
+                    <span class="text-[10px] text-white bg-indigo-600 px-2.5 py-0.5 rounded-full">โพสต์ของคุณ</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">"${commentVal}"</p>
+            </div>
+        `;
+
+        const container = document.getElementById('discussion-posts-list');
+        container.insertBefore(itemCard, container.firstChild);
+
+        // Reset inputs
+        commentTxt.value = "";
+    }
+
+    // STEAMING_CHUNK: Preparing Dynamic Spreadsheet Budget calculations...
+    // Dynamic pricing catalog
+    const milkPriceUnit = 15;
+    const breadPriceUnit = 45;
+    const waterPriceUnit = 10;
+    const ricePriceUnit = 400;
+
+    function calculateOrderFormBudget() {
+        const qtyMilk = parseInt(document.getElementById('qty-milk').value) || 0;
+        const qtyBread = parseInt(document.getElementById('qty-bread').value) || 0;
+        const qtyWater = parseInt(document.getElementById('qty-water').value) || 0;
+        const qtyRice = parseInt(document.getElementById('qty-rice').value) || 0;
+
+        const totalCost = (qtyMilk * milkPriceUnit) + (qtyBread * breadPriceUnit) + (qtyWater * waterPriceUnit) + (qtyRice * ricePriceUnit);
+        const budgetRemaining = 15000 - totalCost;
+
+        const budgetProgressPercent = Math.max(0, Math.min(100, (budgetRemaining / 15000) * 100));
+        const progBar = document.getElementById('budget-progress');
+
+        if (budgetRemaining < 0) {
+            progBar.style.backgroundColor = '#f43f5e'; // Red alert if negative
+            document.getElementById('budget-value').innerHTML = `<span class="text-rose-400 font-black">${budgetRemaining.toLocaleString()} บาท (งบเกินพิกัด!)</span>`;
+        } else {
+            progBar.style.backgroundColor = '#10b981'; // Green standard
+            document.getElementById('budget-value').textContent = `${budgetRemaining.toLocaleString()} บาท`;
+        }
+
+        progBar.style.width = `${budgetProgressPercent}%`;
+        document.getElementById('budget-used').textContent = totalCost.toLocaleString();
+    }
+
+    function submitPBLProposal() {
+        const nameVal = document.getElementById('prop-name').value.trim();
+        const classVal = document.getElementById('prop-class').value.trim();
+        const descVal = document.getElementById('prop-desc').value.trim();
+
+        const milkSel = document.getElementById('quantifier-milk').value;
+        const breadSel = document.getElementById('quantifier-bread').value;
+        const waterSel = document.getElementById('quantifier-water').value;
+        const riceSel = document.getElementById('quantifier-rice').value;
+
+        const qtyMilk = parseInt(document.getElementById('qty-milk').value) || 0;
+        const qtyBread = parseInt(document.getElementById('qty-bread').value) || 0;
+        const qtyWater = parseInt(document.getElementById('qty-water').value) || 0;
+        const qtyRice = parseInt(document.getElementById('qty-rice').value) || 0;
+
+        if (!nameVal || !classVal || !descVal) {
+            triggerAudioEffect('fail');
+            alert('โปรดกรอกระบุชื่อกลุ่ม ชั้นเรียน และคำอธิบายยุทธศาสตร์แก้ปัญหาให้ครบถ้วนก่อนส่งนะคะ!');
+            return;
+        }
+
+        const totalCost = (qtyMilk * milkPriceUnit) + (qtyBread * breadPriceUnit) + (qtyWater * waterPriceUnit) + (qtyRice * ricePriceUnit);
+        if (totalCost > 15000) {
+            triggerAudioEffect('fail');
+            alert('งบประมาณของคุณเกิน 15,000 บาท! โปรดลดจำนวนวัตถุดิบบางประเภทลงให้อยู่ตามความจริงก่อนยื่นแบบเสนอค่ะ');
+            return;
+        }
+
+        // Grading logic check for quantifiers correctness
+        let errors = [];
+        let score = 0;
+
+        if (milkSel === 'correct') score += 1; else errors.push("ลักษณนาม 'นมสด' (ควรใช้ cartons of milk)");
+        if (breadSel === 'correct') score += 1; else errors.push("ลักษณนาม 'ขนมปัง' (ควรใช้ loaves of bread)");
+        if (waterSel === 'correct') score += 1; else errors.push("ลักษณนาม 'น้ำสะอาด' (ควรใช้ bottles of water)");
+        if (riceSel === 'correct') score += 1; else errors.push("ลักษณนาม 'ข้าวสาร' (ควรใช้ bags of rice)");
+
+        triggerAudioEffect('complete');
+
+        // Fill receipt data in the success report
+        const receipt = document.getElementById('proposal-receipt');
+        receipt.innerHTML = `
+            <p><strong>ผู้จัดทำโครงงาน:</strong> ${nameVal} (${classVal})</p>
+            <p><strong>พิกัดความถูกต้องไวยากรณ์:</strong> ${score}/4 ข้อหลัก</p>
+            ${errors.length > 0 ? `<p class="text-rose-500 font-extrabold">จุดต้องปรับปรุง: ${errors.join(', ')}</p>` : `<p class="text-emerald-600 font-extrabold">ไวยากรณ์สมบูรณ์ 100% ไร้ข้อผิดพลาดสัญญาสาร!</p>`}
+            <p><strong>งบจัดหากู้ภัยสุทธิ:</strong> ${totalCost.toLocaleString()} บาท (งบเหลือคงคลัง: ${(15000 - totalCost).toLocaleString()} บาท)</p>
+            <p class="mt-2 text-slate-500 italic bg-slate-50 p-2.5 rounded-xl border border-slate-200"><strong>สรุปแผนที่คุณยื่น:</strong> "${descVal}"</p>
+        `;
+
+        document.getElementById('proposal-certified-success').classList.remove('hidden');
+        document.getElementById('proposal-certified-success').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closePBLFeedback() {
+        triggerAudioEffect('click');
+        document.getElementById('proposal-certified-success').classList.add('hidden');
+    }
+
+    // Self rating scoring calculator
+    function calculateSelfReflectionGrade() {
+        const rating1 = parseInt(document.getElementById('rating-1').value);
+        const rating2 = parseInt(document.getElementById('rating-2').value);
+
+        triggerAudioEffect('complete');
+
+        const totalStars = rating1 + rating2;
+        let recommendationText = "";
+
+        if (totalStars >= 16) {
+            recommendationText = "⭐ ดีเยี่ยมในทุกด้าน! น้องมีความสุขในการเรียนและพร้อมปกป้องทุกคนในค่ายพักแรมแล้ว!";
+        } else if (totalStars >= 10) {
+            recommendationText = "👍 อยู่ในเกณฑ์ดีและมีความก้าวหน้า! ลองทบทวนแหล่งเรียนรู้วิดีโออีกเล็กน้อยเพื่อเพิ่มพูนความแม่นยำทางลักษณนามนะคะ";
+        } else {
+            recommendationText = "✏️ มีความพยายามดีมาก! ลองท้าทายตนเองโดยการฝึกฝนจับคู่จากหน้า 2 เพื่อช่วยเพิ่มความมั่นใจในการใช้งานจริง";
+        }
+
+        const report = document.getElementById('self-reflection-report');
+        report.innerHTML = `
+            <h5 class="text-indigo-800 font-black text-sm uppercase">รายงานผลการสะท้อนความสามารถวิชาการ</h5>
+            <p class="text-xs text-slate-600 leading-relaxed mt-2">${recommendationText}</p>
+        `;
+        report.classList.remove('hidden');
+    }
+
+    // STEAMING_CHUNK: Designing Arcade Sorter Game Core...
+    // Game inventory matching Grade 6 rules (30 items)
+    const databaseNouns = [
+        { emoji: "🍏", eng: "Apple", th: "แอปเปิ้ล (ผล)", countable: true },
+        { emoji: "💧", eng: "Water", th: "น้ำเปล่า (ของเหลว)", countable: false },
+        { emoji: "🥛", eng: "Milk", th: "นมสด (ของเหลว)", countable: false },
+        { emoji: "🥚", eng: "Egg", th: "ไข่ไก่ (ฟอง)", countable: true },
+        { emoji: "🍚", eng: "Rice", th: "ข้าวสาร (ผงละเอียด)", countable: false },
+        { emoji: "🍞", eng: "Bread", th: "ขนมปัง (นับไม่ได้สากล)", countable: false },
+        { emoji: "🍌", eng: "Banana", th: "กล้วย (ผล)", countable: true },
+        { emoji: "🥕", eng: "Carrot", th: "แครอท (หัว)", countable: true },
+        { emoji: "🧂", eng: "Salt", th: "เกลือ (ผงละเอียด)", countable: false },
+        { emoji: "🧀", eng: "Cheese", th: "ชีสเนย (ก้อน)", countable: false },
+        { emoji: "🥩", eng: "Meat", th: "เนื้อสัตว์ (เนื้อดิบ)", countable: false },
+        { emoji: "🥄", eng: "Spoon", th: "ช้อนกินข้าว (ชิ้น)", countable: true },
+        { emoji: "🍊", eng: "Orange", th: "ส้ม (ผล)", countable: true },
+        { emoji: "🍪", eng: "Cookie", th: "คุกกี้ (ชิ้น)", countable: true },
+        { emoji: "🍲", eng: "Soup", th: "น้ำแกง (ของเหลว)", countable: false },
+        { emoji: "🐝", eng: "Honey", th: "น้ำผึ้ง (ของเหลว)", countable: false },
+        { emoji: "🍬", eng: "Sugar", th: "น้ำตาลทราย (ผง)", countable: false },
+        { emoji: "🍉", eng: "Watermelon", th: "แตงโม (ผล)", countable: true },
+        { emoji: "🍟", eng: "Fries", th: "มันฝรั่งทอด (ชิ้น)", countable: true },
+        { emoji: "🍔", eng: "Burger", th: "เบอร์เกอร์ (ชิ้น)", countable: true },
+        { emoji: "🐟", eng: "Fish", th: "ปลา (ตัว)", countable: true },
+        { emoji: "🍦", eng: "Ice cream", th: "ไอศกรีม (ของเหลวแช่แข็ง)", countable: false },
+        { emoji: "🥫", eng: "Soup Can", th: "กระป๋องซุป (กระป๋อง)", countable: true },
+        { emoji: "🍕", eng: "Pizza", th: "พิซซ่า (นับไม่ได้ในหลักทั่วไป)", countable: false },
+        { emoji: "🍵", eng: "Tea", th: "น้ำชา (ของเหลว)", countable: false },
+        { emoji: "🍓", eng: "Strawberry", th: "สตรอว์เบอร์รี่ (ผล)", countable: true },
+        { emoji: "🧅", eng: "Onion", th: "หัวหอม (ผล)", countable: true },
+        { emoji: "☕", eng: "Coffee", th: "กาแฟ (ของเหลว)", countable: false },
+        { emoji: "🧁", eng: "Cupcake", th: "คัพเค้ก (ชิ้น)", countable: true },
+        { emoji: "🥥", eng: "Coconut", th: "มะพร้าว (ผล)", countable: true }
+    ];
+
+    // Game Core States
+    let gameActiveState = false;
+    let scoreCounter = 0;
+    let timeRemainingValue = 60;
+    let totalCorrectSubmissions = 0;
+    let averageSolvingSpeed = 0;
+    let speedTallyDuration = 0;
+    let activeQuestionStartTime = 0;
+    let countdownIntervalTimer = null;
+    let currentGoalObject = null;
+    let bonusTurnIndicator = false;
+
+    // Canvas Background Renderer (Starry Space Retro Theme)
+    const arenaCanvas = document.getElementById('canvas-arena');
+    const canvasContext = arenaCanvas.getContext('2d');
+    let starOffsetMultiplier = 0;
+    let framesIntervalEngine = null;
+
+    function resizeGameCanvas() {
+        if (!arenaCanvas) return;
+        arenaCanvas.width = arenaCanvas.parentElement.clientWidth;
+        arenaCanvas.height = arenaCanvas.parentElement.clientHeight;
+    }
+
+    function renderRetroBackground() {
+        const W = arenaCanvas.width;
+        const H = arenaCanvas.height;
+
+        // Space purple retro dark gradient background
+        canvasContext.fillStyle = '#080612';
+        canvasContext.fillRect(0, 0, W, H);
+
+        // Tech grid lines
+        canvasContext.strokeStyle = 'rgba(99, 102, 241, 0.08)';
+        canvasContext.lineWidth = 1.5;
+        starOffsetMultiplier = (starOffsetMultiplier + 0.3) % 40;
+
+        for (let x = starOffsetMultiplier; x < W; x += 40) {
+            canvasContext.beginPath();
+            canvasContext.moveTo(x, 0);
+            canvasContext.lineTo(x, H);
+            canvasContext.stroke();
+        }
+        for (let y = starOffsetMultiplier; y < H; y += 40) {
+            canvasContext.beginPath();
+            canvasContext.moveTo(0, y);
+            canvasContext.lineTo(W, y);
+            canvasContext.stroke();
+        }
+
+        // Draw cute rotating cartoon celestial elements
+        canvasContext.fillStyle = 'rgba(255, 255, 255, 0.3)';
+        for (let i = 0; i < 24; i++) {
+            let sx = (Math.sin(i * 1234) * 0.5 + 0.5) * W;
+            let sy = (Math.cos(i * 5678) * 0.5 + 0.5) * H;
+            let starSize = 1 + (Math.sin(Date.now() / 400 + i) * 0.5 + 0.5) * 3.5;
+            canvasContext.beginPath();
+            canvasContext.arc(sx, sy, starSize, 0, Math.PI * 2);
+            canvasContext.fill();
+        }
+    }
+
+    function startBackgroundRendererLoop() {
+        if (framesIntervalEngine) clearInterval(framesIntervalEngine);
+        framesIntervalEngine = setInterval(() => {
+            renderRetroBackground();
+        }, 1000 / 30); // Stable 30fps
+    }
+
+    // GAME INITIATION
+    function startGameEngine() {
+        document.getElementById('game-start-modal').classList.add('hidden');
+        document.getElementById('game-over-modal').classList.add('hidden');
+
+        gameActiveState = true;
+        scoreCounter = 0;
+        timeRemainingValue = 60;
+        totalCorrectSubmissions = 0;
+        speedTallyDuration = 0;
+
+        document.getElementById('board-score').textContent = "0";
+        document.getElementById('board-timer').textContent = "60";
+
+        triggerAudioEffect('complete');
+        spawnAestheticItem();
+
+        // Game timer decrement interval
+        if (countdownIntervalTimer) clearInterval(countdownIntervalTimer);
+        countdownIntervalTimer = setInterval(() => {
+            timeRemainingValue--;
+            document.getElementById('board-timer').textContent = timeRemainingValue;
+
+            // Every 20 seconds, trigger BONUS ROUND
+            if (timeRemainingValue > 0 && timeRemainingValue % 20 === 0) {
+                activateBonusMode();
+            }
+
+            if (timeRemainingValue <= 10) {
+                document.getElementById('board-timer').classList.add('animate-ping', 'text-red-500');
+            } else {
+                document.getElementById('board-timer').classList.remove('animate-ping', 'text-red-500');
+            }
+
+            if (timeRemainingValue <= 0) {
+                endGameSession();
+            }
+        }, 1000);
+    }
+
+    function stopGameSession() {
+        gameActiveState = false;
+        clearInterval(countdownIntervalTimer);
+    }
+
+    // Spawn a cute noun randomly
+    function spawnAestheticItem() {
+        const randomIndex = Math.floor(Math.random() * databaseNouns.length);
+        currentGoalObject = databaseNouns[randomIndex];
+
+        document.getElementById('item-emoji').textContent = currentGoalObject.emoji;
+        document.getElementById('item-english').textContent = currentGoalObject.eng;
+        document.getElementById('item-thai').textContent = currentGoalObject.th;
+
+        // Apply scale transition
+        const targetCard = document.getElementById('game-target-card');
+        targetCard.classList.remove('scale-100', 'scale-0', 'scale-110');
+        void targetCard.offsetWidth; // Force CSS repaint
+        targetCard.classList.add('scale-100');
+
+        activeQuestionStartTime = Date.now();
+    }
+
+    // Bonus mode activator
+    function activateBonusMode() {
+        bonusTurnIndicator = true;
+        document.getElementById('bonus-badge').classList.remove('hidden');
+        triggerAudioEffect('complete');
+
+        // Turn off bonus mode after 10 seconds automatically
+        setTimeout(() => {
+            bonusTurnIndicator = false;
+            document.getElementById('bonus-badge').classList.add('hidden');
+        }, 10000);
+    }
+
+    // Handle user choice (left / right classification)
+    function classifyItemDecision(isCountableChoice) {
+        if (!gameActiveState || !currentGoalObject) return;
+
+        const deltaSolvingDuration = (Date.now() - activeQuestionStartTime) / 1000;
+        speedTallyDuration += deltaSolvingDuration;
+
+        const targetCard = document.getElementById('game-target-card');
+
+        if (currentGoalObject.countable === isCountableChoice) {
+            // Correct answer
+            let pointReward = bonusTurnIndicator ? 50 : 10;
+            scoreCounter += pointReward;
+            totalCorrectSubmissions++;
+            
+            document.getElementById('board-score').textContent = scoreCounter;
+            triggerAudioEffect('success');
+
+            // Burst shrink animation
+            targetCard.classList.add('scale-0');
+        } else {
+            // Incorrect answer
+            scoreCounter = Math.max(0, scoreCounter - 5);
+            document.getElementById('board-score').textContent = scoreCounter;
+            triggerAudioEffect('fail');
+
+            // Buzz shock animation
+            targetCard.classList.add('scale-110');
+        }
+
+        // Delay briefly and spawn the next target item
+        setTimeout(() => {
+            if (gameActiveState) {
+                spawnAestheticItem();
+            }
+        }, 300);
+    }
+
+    // Game completed summary
+    function endGameSession() {
+        gameActiveState = false;
+        clearInterval(countdownIntervalTimer);
+        triggerAudioEffect('complete');
+
+        document.getElementById('final-score').textContent = scoreCounter;
+        document.getElementById('final-correct').textContent = totalCorrectSubmissions;
+
+        const avgSpeed = totalCorrectSubmissions > 0 ? (speedTallyDuration / totalCorrectSubmissions).toFixed(1) : 0;
+        document.getElementById('final-speed').textContent = `${avgSpeed} วินาที`;
+
+        // Rank calculations
+        let rankSummary = "";
+        if (scoreCounter >= 180) {
+            rankSummary = "🥇 สุดยอดอัจฉริยะฝ่ายจัดการคลัง! ค่ายฤดูร้อนรอบนี้รอดพ้นได้เพราะฝีมือน้องเก่งที่สุดเลยค่ะ!";
+        } else if (scoreCounter >= 100) {
+            rankSummary = "🥈 ฮีโร่คลังโรงอาหาร! สามารถแก้ไขและจัดจำแนกเสบียงค่ายรอบกองไฟได้ปลอดภัยเกือบทั้งหมด!";
+        } else {
+            rankSummary = "✏️ สู้ต่อไปนักคิด! ลองทบทวนความรู้นามนับได้/ไม่ได้ และร่วมเล่นสะสมแต้มท้าทายใหม่อีกครั้งเพื่อชัยชนะ!";
+        }
+
+        document.getElementById('game-rank-banner').innerHTML = `<p>${rankSummary}</p>`;
+        document.getElementById('game-over-modal').classList.remove('hidden');
+    }
+
+    // Initial system load triggers
+    window.onload = function() {
+        resizeGameCanvas();
+        startBackgroundRendererLoop();
+        calculateOrderFormBudget();
+    };
+
+    window.onresize = function() {
+        resizeGameCanvas();
+    };
+    </script>
+</body>
+</html>
